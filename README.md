@@ -1,5 +1,7 @@
 # Qwen3.5-4b-32k-tool
 
+中文说明请参见 [README.zh-CN.md](README.zh-CN.md)。
+
 A local, zero-paid-API toolset for Ollama and Open WebUI using `qwen3.5:4b-32k`.
 The MVP contains two 4B-friendly tools:
 
