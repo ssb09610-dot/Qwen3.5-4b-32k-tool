@@ -224,6 +224,41 @@ numeric_summary
 - Docker 持久化目录应优先使用只读挂载。
 - 扩展写入功能前，先使用 dry-run 模式并要求明确确认。
 
+## 安全的 PC 控制工具
+
+可选的 [PC 控制工具](open_webui_tools/pc_control.py)只提供四个操作：
+
+```text
+system_status
+list_processes
+open_url
+open_directory
+```
+
+工具不接受任意 Shell 命令、不接受 Shell 运算符，也不接受任意可执行文件名。
+只读操作不需要桌面集成。打开网址或目录前必须同时满足：
+
+- 在工具 **Valves** 中将 `desktop_enabled` 明确设为 `true`。
+- 将 `allowed_directory_root` 设为允许访问的目录边界。
+- Open WebUI 所在主机必须提供 `xdg-open` 和桌面会话。
+- 网址只能使用 `http` 或 `https`；目录必须真实存在且位于允许根目录下。
+
+Docker 容量器通常不能直接打开宿主机桌面。此时应使用宿主机桌面桥接服务，
+不要暴露无约束的 Shell 端点或端口。
+
+Native function calling 参数保持扁平：
+
+```json
+{"action":"system_status","target":""}
+```
+
+```json
+{"action":"open_url","target":"https://example.com"}
+```
+
+4B 模型只应传递 `action` 和 `target` 两个参数。未知字段、任意命令、
+`file://` 网址、包含凭据的网址以及允许目录之外的路径都必须被拒绝。
+
 ## 推送到自己的 GitHub 仓库
 
 进入仓库目录后执行：

@@ -12,6 +12,13 @@ directory containing CSV files.
 No external integration. An Open WebUI user needs read-only access to a mounted
 document directory.
 
+### 3. Safe PC control
+
+Only exposes system status, process listing, approved URL opening, and approved
+directory opening. It deliberately does not execute arbitrary shell commands.
+Host desktop access requires explicit enablement and is not available through
+most Docker containers without a desktop bridge.
+
 ## Six-area expansion
 
 | Area | First function | Cost | Permissions or integration |

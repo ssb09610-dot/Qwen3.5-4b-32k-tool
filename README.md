@@ -281,6 +281,46 @@ commit, and the GitHub page should show the committed files.
 - A Docker mount should be read-only unless a tool explicitly needs write
   access.
 
+## Safe PC control tool
+
+The optional [PC control tool](open_webui_tools/pc_control.py) exposes only
+four actions:
+
+```text
+system_status
+list_processes
+open_url
+open_directory
+```
+
+It does not accept arbitrary shell commands, shell operators, or executable
+names. Read-only actions work without desktop integration. Desktop actions
+require all of the following:
+
+- Set the tool valve `desktop_enabled` to `true`.
+- Set `allowed_directory_root` to the intended directory boundary.
+- Run Open WebUI on a host with `xdg-open` and desktop session access.
+- Use an `http` or `https` URL, or an existing directory below the allowed root.
+
+Docker containers normally cannot open their host desktop directly. For that
+case, connect the tool to a host desktop bridge or run the tool in a host-side
+service. Do not expose an unrestricted shell endpoint or port.
+
+Flat Native function-calling examples:
+
+```json
+{"action":"system_status","target":""}
+```
+
+```json
+{"action":"open_url","target":"https://example.com"}
+```
+
+The 4B model should receive only these two parameters:
+`action` and `target`. Unknown fields, arbitrary commands, `file://` URLs,
+credential-bearing URLs, and directories outside `allowed_directory_root`
+must be rejected.
+
 ## Roadmap
 
 See [docs/roadmap.md](docs/roadmap.md) for the six-area expansion plan,
