@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local application data and credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+credentials*.json
+secrets*.json
+service-account*.json
+.ollama/
+
+# Personal datasets and generated exports
+data/
+private/
+exports/
+documents/
+*.csv
+!examples/*.csv
+*.xlsx
+*.xls
+*.pdf
+*.docx
+*.sqlite
+*.sqlite3
+
+# User-specific Open WebUI uploads
+uploads/
+cache/

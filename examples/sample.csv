@@ -1,0 +1,5 @@
+name,department,score,active
+Alice,Engineering,91,true
+Bob,Sales,84,true
+Carol,Engineering,97,false
+Dan,,88,true
